@@ -8,10 +8,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 #Langsmith Tracking
-os.environ['LANGCHAIN_API_KEY'] = os.getenv('LANGCHAIN_API_KEY')
-os.environ['LANGCHAIN_TRACING_V2'] = "true"
-os.environ["LANGCHAIN_PROJECT"] = "Basic Q&A Chatbot with Groq_AI"
-
+langchain_key = os.getenv('LANGCHAIN_API_KEY')
+if langchain_key:
+    os.environ['LANGCHAIN_API_KEY'] = langchain_key
+    os.environ['LANGCHAIN_TRACING_V2'] = "true"
+    os.environ["LANGCHAIN_PROJECT"] = "Basic Q&A Chatbot with Groq_AI"
 #Chat_template
 prompt = ChatPromptTemplate.from_messages(
     [
